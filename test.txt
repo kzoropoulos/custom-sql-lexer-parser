@@ -1,0 +1,71 @@
+/* =======================================================
+   Αρχείο Δοκιμών mySQLq
+   Ελέγχει όλες τις προδιαγραφές της γραμματικής:
+   - CREATE TABLE (int, float, varchar)
+   - Σχόλια πολλαπλών και μονής γραμμής
+   - SELECT, FROM, JOIN, WHERE, GROUP BY, ORDER BY, LIMIT
+   - Aliases (με και χωρίς AS)
+   - Λογικούς τελεστές και IN / NOT IN
+======================================================= */
+
+-- 1. Δημιουργία Πινάκων (Έλεγχος των τύπων δεδομένων και μοναδικότητας στηλών)
+CREATE TABLE Test(
+test_1 int,
+test_2 varchar(10)
+);
+
+CREATE TABLE Students (
+    student_id int,
+    first_name varchar(50),
+    last_name varchar(50),
+    age int,
+    gpa float
+);
+
+CREATE TABLE Courses (
+    course_id int,
+    title varchar(100),
+    credits int
+);
+
+CREATE TABLE Enrollments (
+    enrollment_id int,
+    student_id int,
+    course_id int,
+    grade varchar(2)
+);
+
+-- 2. Απλό SELECT με αστερίσκο (Έλεγχος βασικής σύνταξης)
+SELECT * FROM Students;
+
+-- 3. SELECT με Aliases (AS) και σύνθετο WHERE (Έλεγχος λογικών τελεστών, παρενθέσεων και IN/NOT IN)
+SELECT s.first_name, s.last_name, s.gpa
+FROM Students AS s
+WHERE (s.age >= 18 AND s.gpa IN (3.5, 4.0))
+   OR s.first_name NOT IN ('John', 'Jane');
+
+-- 4. Σύνθετο SELECT (Το απόλυτο stress-test με όλα τα clauses στη σωστή σειρά)
+/* Σημείωση: Εδώ ελέγχεται η σωστή αντιστοίχιση των JOINs,
+   η χρήση Aliases με και χωρίς το keyword 'AS', και η σειρά των terms */
+SELECT s.student_id,
+       s.first_name,
+       s.last_name,
+       c.title,
+       e.grade,
+       s.gpa
+FROM Students AS s
+JOIN Enrollments AS e ON s.student_id = e.student_id
+JOIN Courses c ON e.course_id = c.course_id
+WHERE s.gpa >= 3.0
+  AND c.credits IN (3, 4)
+  AND e.grade NOT IN ('F', 'D')
+  AND s.age != 100
+GROUP BY s.student_id, c.course_id
+ORDER BY s.gpa, c.title
+LIMIT 20;
+
+SELECT t.test_1
+FROM Test AS t
+JOIN Enrollments ON t.test_1 = Enrollments.enrollment_id
+GROUP BY t.Test_2
+LIMIT 10;
