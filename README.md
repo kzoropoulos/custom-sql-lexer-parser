@@ -34,7 +34,3 @@ To compile and execute the parser, the following toolchain is required:
 * **C Compiler**: `gcc` (GNU Compiler Collection)
 * **Lexer Generator**: `flex`
 * **Parser Generator**: `bison`
-
-*For Fedora Linux environments, execute:*
-```bash
-sudo dnf install gcc flex bison make
